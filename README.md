@@ -39,11 +39,11 @@ and of their `business_intelligence` README with skills they used in this projec
 
 ## The Question
 
-[Which U.S. metropolitan areas offer the best balance of pay, affordability, career opportunities, and quality of life for recent college graduates? Our project evaluates and ranks 109 metropolitan areas to identify the most attractive locations for graduates entering the workforce.]
+Which U.S. metropolitan areas offer the best balance of pay, affordability, career opportunities, and quality of life for recent college graduates? Our project evaluates and ranks 109 metropolitan areas to identify the most attractive locations for graduates entering the workforce.
 
-[Why it matters:  Deciding where to live after graduation is an important decision that can influence financial independence, career development, and overall quality of life. A higher salary does not necessarily translate into greater financial stability if a significant portion of income is spent on housing and living expenses.
+Why it matters:  Deciding where to live after graduation is an important decision that can influence financial independence, career development, and overall quality of life. A higher salary does not necessarily translate into greater financial stability if a significant portion of income is spent on housing and living expenses.
 
-What makes our project unique is that, rather than analyzing an existing dataset, we created our own comprehensive dataset by combining information from the U.S. Census Bureau, the Bureau of Labor Statistics, and Wikipedia using API requests and web scraping. We developed a customized scoring system to evaluate and rank metropolitan areas across four categories: pay, affordability, career opportunities, and lifestyle. This provides recent college graduates with a data-driven resource to make more informed relocation decisions based on their financial, professional, and personal priorities.]
+What makes our project unique is that, rather than analyzing an existing dataset, we created our own comprehensive dataset by combining information from the U.S. Census Bureau, the Bureau of Labor Statistics, and Wikipedia using API requests and web scraping. We developed a customized scoring system to evaluate and rank metropolitan areas across four categories: pay, affordability, career opportunities, and lifestyle. This provides recent college graduates with a data-driven resource to make more informed relocation decisions based on their financial, professional, and personal priorities.
 
 ## Data Sources
 
