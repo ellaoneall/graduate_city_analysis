@@ -105,12 +105,17 @@ Duplicate records: We compared row counts before and after merging and validated
 The observations that break an expected rule (impossible values, duplicates, invalid labels or codes, failed joins). Produced in `markdowns/04_validate.Rmd`.
 
 | Rule | Rows that break it | What we did |
+| --- | --- | --- |
 | Duplicate metropolitan areas | 0 | Verified that all metropolitan areas were unique. |
 | Missing rent or earnings | 0 | Confirmed that required financial data was present. |
 | Rent outside $1–$4,000 | 0 | Verified that rent values fell within the expected range. |
 | Impossible unemployment rate | 0 | Confirmed unemployment rates were between 0% and 100%. |
-| Missing BLS salary match | 0 | Verified that all metropolitan areas successfully matched with BLS data. |
-| Metropolitan areas with over 2 million residents and zero professional sports teams | Austin and Baltimore (examples) | Manually investigated flagged cities and identified legitimate zero counts and geographic grouping differences. |
+| Missing BLS salary match | 0 | Verified successful BLS data matches. |
+| Large metropolitan areas with zero professional sports teams | Austin and Baltimore (examples) | Investigated team counts and geographic grouping differences. |
+
+
+
+
 
 ## Limitations
 
