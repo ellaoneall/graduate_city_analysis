@@ -1,4 +1,4 @@
-# [Graduate City Analysis]
+# Graduate City Analysis
 
 ISA 401 Final Project, Fall 2026, Team 12, Section A
 
