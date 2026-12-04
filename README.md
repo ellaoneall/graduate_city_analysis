@@ -86,17 +86,57 @@ Raw files go in `data/raw/`; the cleaned and merged files go in `data/processed/
 
 ## Data Issues and How We Handled Them
 
-[Missing values, inconsistent formats, duplicate records, mismatched keys: what you found and what you did.]
+Missing values: The Census dataset contained negative numerical codes representing missing data. We converted these values to NA to prevent inaccurate calculations.
+
+Inconsistent formats: BLS salary data was stored as text containing commas. We removed the commas and converted the values into numeric data types.
+
+Inconsistent city names: City names differed across data sources. We standardized names, removed footnotes, and manually corrected naming inconsistencies to improve matching accuracy.
+
+Incorrect sports team counts: Our initial web scraping method produced inaccurate team counts, including 222 teams for Milwaukee. We corrected this by using the B4 column, which represents the total number of NFL, NBA, MLB, and NHL teams.
+
+Mismatched keys: We merged Census and BLS data using official CBSA codes and matched Wikipedia data using standardized city names. Left joins ensured that all 109 metropolitan areas were retained.
+
+Duplicate records: We compared row counts before and after merging and validated that no metropolitan areas were duplicated or lost.
+
+
 
 ## Validation Table
 
 The observations that break an expected rule (impossible values, duplicates, invalid labels or
 codes, failed joins). Produced in `markdowns/04_validate.Rmd`.
 
+## Validation Table
+
+The observations that break an expected rule (impossible values, duplicates, invalid labels or codes, failed joins). Produced in `markdowns/04_validate.Rmd`.
+
 | Rule | Rows that break it | What we did |
-|---|---|---|
-| [ ] | [ ] | [ ] |
+| Duplicate metropolitan areas | 0 | Verified that all metropolitan areas were unique. |
+| Missing rent or earnings | 0 | Confirmed that required financial data was present. |
+| Rent outside $1–$4,000 | 0 | Verified that rent values fell within the expected range. |
+| Impossible unemployment rate | 0 | Confirmed unemployment rates were between 0% and 100%. |
+| Missing BLS salary match | 0 | Verified that all metropolitan areas successfully matched with BLS data. |
+| Metropolitan areas with over 2 million residents and zero professional sports teams | Austin and Baltimore (examples) | Manually investigated flagged cities and identified legitimate zero counts and geographic grouping differences. |
 
 ## Limitations
 
 [Assumptions, gaps in the data, and what the dataset cannot answer.]
+
+## Limitations
+
+- **Earnings data:** Median earnings represent college graduates aged 25 and older rather than recent college graduates specifically. This may overestimate entry-level salaries.
+
+- **Data timeliness:** Census data is based on five-year estimates from 2020–2024 and may not fully reflect current economic conditions.
+
+- **Pre-tax income:** Earnings and affordability calculations do not account for federal, state, or local income taxes.
+
+- **Geographic matching:** Wikipedia sports team data was matched using city names rather than official CBSA codes, which may result in geographic inconsistencies.
+
+- **Equal weighting:** Pay, affordability, career opportunities, and lifestyle each contribute 25% to the overall score. Recent graduates may prioritize these categories differently.
+
+- **Quality of life measurements:** Lifestyle scores are based on commute times, the proportion of young adults aged 25–29, and professional sports teams. These factors do not capture every aspect of quality of life.
+
+- **Population restrictions:** Our dataset only includes metropolitan areas with populations of at least 500,000, excluding smaller cities that may also offer attractive opportunities.
+
+- **Career opportunities:** Our career scores are based on overall unemployment rates and median pay rather than industry-specific job opportunities.
+
+Although our analysis provides a data-driven starting point for post-graduation relocation decisions, it cannot determine the ideal metropolitan area for every individual. Personal preferences, career interests, and financial circumstances should also be considered.
