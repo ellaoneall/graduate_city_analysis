@@ -10,12 +10,41 @@ output:
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
 ```
 
+```{r}
+library(tidyverse)
+
+final <- read_csv("../data/processed/final_metros.csv", col_types = cols(cbsa = "c"))
+```
+
 ## Validation rules
+
+1. Each metro appears only once.
+2. Rent and earnings are not missing.
+3. Rent is between $1 and $4,000 a month.
+4. Unemployment is between 0% and 100%.
+5. Every metro matched BLS data (failed join check).
+6. Big metros (2 million+ people) have at least 1 pro team (failed name match check).
 
 ## Validation table
 
 The rows that break each rule.
 
-## Descriptive summaries
+```{r validation}
+validation <- bind_rows(
+  final |> filter(duplicated(cbsa))                       |> mutate(rule = "1. Duplicate metro"),
+  final |> filter(is.na(rent_1br) | is.na(earnings_ba))   |> mutate(rule = "2. Missing rent or earnings"),
+  final |> filter(rent_1br <= 0 | rent_1br > 4000)        |> mutate(rule = "3. Rent outside $1-$4,000"),
+  final |> filter(unemployment < 0 | unemployment > 1)    |> mutate(rule = "4. Impossible unemployment rate"),
+  final |> filter(is.na(median_pay))                      |> mutate(rule = "5. No BLS match"),
+  final |> filter(pro_teams == 0, pop > 2000000)          |> mutate(rule = "6. Big metro with 0 teams")
+) |>
+  select(rule, metro)
 
-Summary statistics, data quality checks, and exploratory charts.
+write_csv(validation, "../data/processed/validation_table.csv")
+
+# How many rows break each rule
+count(validation, rule)
+
+# The rows themselves
+validation
+```

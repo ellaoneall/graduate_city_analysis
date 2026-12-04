@@ -10,16 +10,68 @@ output:
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
 ```
 
+```{r}
+library(tidyverse)
+
+census <- read_csv("../data/processed/census_clean.csv", col_types = cols(cbsa = "c"))
+bls    <- read_csv("../data/processed/bls_clean.csv", col_types = cols(cbsa = "c"))
+sports <- read_csv("../data/processed/sports_clean.csv")
+```
+
 ## Keys
 
-Which columns link the sources, and how you made them match.
+- Census and BLS join on `cbsa`, the Census metro code.
+- Wikipedia has no metro code, so it joins on `city`, the main city name (e.g. "Columbus").
+- Metros not on the Wikipedia list have no major pro teams, so their count is set to 0.
 
 ## Join
 
+```{r join}
+final <- census |>
+  left_join(bls, by = "cbsa") |>
+  left_join(sports, by = "city") |>
+  mutate(pro_teams = replace_na(pro_teams, 0))
+```
+
 ## Check the join
 
-Rows before and after each join, and the rows that did not match.
+```{r check}
+# Rows before and after (should be the same)
+nrow(census)
+nrow(final)
+
+# Metros with no BLS match
+final |> filter(is.na(median_pay)) |> select(metro)
+
+# Big metros with 0 teams (probably a name that didn't match)
+final |> filter(pro_teams == 0, pop > 2000000) |> select(metro, city)
+```
+
+## Add new measures and scores
+
+Scores go from 0 to 100, and higher is better.
+
+```{r scores}
+score <- function(x) percent_rank(x) * 100
+
+final <- final |>
+  mutate(
+    rent_share      = 12 * rent_1br / earnings_ba,
+    left_after_rent = earnings_ba - 12 * rent_1br,
+    pay_score       = score(earnings_ba),
+    afford_score    = score(-rent_share),
+    career_score    = (score(-unemployment) + score(median_pay)) / 2,
+    lifestyle_score = (score(pct_25_29) + score(pro_teams) + score(-commute_min)) / 3,
+    overall_score   = (pay_score + afford_score + career_score + lifestyle_score) / 4,
+    rank            = min_rank(desc(overall_score))
+  ) |>
+  arrange(rank)
+```
 
 ## Save the final dataset
 
-Write to `../data/processed/`.
+```{r save}
+write_csv(final, "../data/processed/final_metros.csv")
+
+final |> select(rank, metro, overall_score) |> head(10)
+```

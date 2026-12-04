@@ -10,18 +10,84 @@ output:
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
 ```
 
-## Source 1: [name] ([web scraping / API / LLM extraction])
+```{r}
+library(tidyverse)
+library(tidycensus)
+library(httr2)
+library(rvest)
+```
 
-What one row is: [ ]
+## Source 1: U.S. Census Bureau (API)
 
-## Source 2: [name]
+What one row is: one metro area.
 
-What one row is: [ ]
+```{r census}
+census_raw <- get_acs(
+  geography = "cbsa", year = 2024, survey = "acs5", output = "wide",
+  variables = c(
+    pop = "B01003_001",
+    rent_1br = "B25031_003",
+    earnings_ba = "B20004_005",
+    labor_force = "B23025_003",
+    unemployed = "B23025_005",
+    commute_min = "B08013_001",
+    commuters = "B08303_001",
+    age_25_29 = "B01001_011",
+    age_25_29_f = "B01001_035"
+  )
+)
 
-## Source 3: [name]
+# Keep metro areas with 500,000+ people
+census_raw <- census_raw |>
+  filter(str_detect(NAME, "Metro Area"), !str_detect(NAME, ", PR "), popE >= 500000)
+```
 
-What one row is: [ ]
+## Source 2: Bureau of Labor Statistics (API)
+
+What one row is: the median pay for all jobs in one metro.
+
+```{r bls}
+# Series ID = OEUM00 + metro code + 000000000000 + 13 (13 = median pay)
+ids <- paste0("OEUM00", census_raw$GEOID, "00000000000013")
+
+get_bls <- function(ids) {
+  Sys.sleep(2)
+  res <- request("https://api.bls.gov/publicAPI/v2/timeseries/data/") |>
+    req_body_json(list(seriesid = as.list(ids), startyear = "2024", endyear = "2026",
+                       registrationkey = Sys.getenv("BLS_API_KEY"))) |>
+    req_perform() |>
+    resp_body_json()
+  print(res$status)
+  print(unlist(res$message))
+  map_dfr(res$Results$series, \(s) map_dfr(s$data, \(d)
+    tibble(id = s$seriesID, year = d$year, median_pay = d$value)))
+}
+
+# The API takes 50 IDs at a time
+bls_raw <- split(ids, ceiling(seq_along(ids) / 50)) |> map_dfr(get_bls)
+
+n_distinct(bls_raw$id)   # should be close to 110
+```
+
+## Source 3: Wikipedia (web scraping)
+
+What one row is: one metro area and its pro sports teams.
+
+```{r wikipedia}
+page <- read_html("https://en.wikipedia.org/wiki/List_of_American_and_Canadian_cities_by_number_of_major_professional_sports_franchises")
+
+sports_raw <- page |>
+  html_elements("table.wikitable") |>
+  html_table() |>
+  pluck(1)
+
+head(sports_raw)
+```
 
 ## Save the raw data
 
-Write each source to `../data/raw/`.
+```{r save}
+write_csv(census_raw, "../data/raw/census_raw.csv")
+write_csv(bls_raw, "../data/raw/bls_raw.csv")
+write_csv(sports_raw, "../data/raw/sports_raw.csv")
+```

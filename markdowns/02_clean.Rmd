@@ -12,12 +12,79 @@ knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
 
 ## Read the raw data
 
-Read from `../data/raw/`.
+```{r read}
+census_raw <- read_csv("../data/raw/census_raw.csv", col_types = cols(GEOID = "c"))
+bls_raw    <- read_csv("../data/raw/bls_raw.csv", col_types = cols(.default = "c"))
+sports_raw <- read_csv("../data/raw/sports_raw.csv")
+```
 
 ## Clean each source
 
-Types, formats, missing values, duplicates.
+### Census
+
+Rename columns, turn counts into rates, and change Census "missing" codes (negative numbers) to NA.
+We also keep the main city name (e.g. "Columbus") to match the Wikipedia table.
+
+```{r census}
+census <- census_raw |>
+  mutate(across(where(is.numeric), \(x) if_else(x < 0, NA_real_, x))) |>
+  transmute(
+    cbsa         = GEOID,
+    metro        = NAME,
+    city         = str_extract(NAME, "^[^,-]+"),
+    pop          = popE,
+    rent_1br     = rent_1brE,
+    earnings_ba  = earnings_baE,
+    unemployment = unemployedE / labor_forceE,
+    commute_min  = commute_minE / commutersE,
+    pct_25_29    = (age_25_29E + age_25_29_fE) / popE
+  )
+```
+
+### BLS
+
+Get the metro code from the series ID, remove commas from numbers,
+and keep only the latest year.
+
+```{r bls}
+bls <- bls_raw |>
+  mutate(cbsa       = substr(id, 7, 11),
+         year       = as.integer(year),
+         median_pay = as.numeric(str_remove_all(median_pay, ","))) |>
+  group_by(cbsa) |>
+  filter(year == max(year)) |>
+  ungroup() |>
+  select(cbsa, median_pay)
+```
+
+### Wikipedia sports table
+
+Keep the city name (first column), remove footnotes like "[a]",
+and add up the team columns.
+
+```{r sports}
+sports <- sports_raw |>
+  filter(Country == "United States") |>
+  transmute(
+    city = `Urban area` |>
+      str_remove_all("\\[.*?\\]") |>     # remove footnotes like [a]
+      str_extract("^[^,–-]+") |>          # "Dallas–Fort Worth" -> "Dallas"
+      str_trim(),
+    pro_teams = B4                        # teams in NFL, MLB, NBA and NHL
+  ) |>
+  mutate(city = recode(city,
+    "New York City"          = "New York",
+    "San Francisco Bay Area" = "San Francisco",
+    "Tampa Bay"              = "Tampa"
+  )) |>
+  distinct(city, .keep_all = TRUE)
+```
+
 
 ## Save the cleaned data
 
-Write to `../data/processed/`.
+```{r save}
+write_csv(census, "../data/processed/census_clean.csv")
+write_csv(bls,    "../data/processed/bls_clean.csv")
+write_csv(sports, "../data/processed/sports_clean.csv")
+```
