@@ -102,11 +102,6 @@ Duplicate records: We compared row counts before and after merging and validated
 
 ## Validation Table
 
-The observations that break an expected rule (impossible values, duplicates, invalid labels or
-codes, failed joins). Produced in `markdowns/04_validate.Rmd`.
-
-## Validation Table
-
 The observations that break an expected rule (impossible values, duplicates, invalid labels or codes, failed joins). Produced in `markdowns/04_validate.Rmd`.
 
 | Rule | Rows that break it | What we did |
@@ -116,10 +111,6 @@ The observations that break an expected rule (impossible values, duplicates, inv
 | Impossible unemployment rate | 0 | Confirmed unemployment rates were between 0% and 100%. |
 | Missing BLS salary match | 0 | Verified that all metropolitan areas successfully matched with BLS data. |
 | Metropolitan areas with over 2 million residents and zero professional sports teams | Austin and Baltimore (examples) | Manually investigated flagged cities and identified legitimate zero counts and geographic grouping differences. |
-
-## Limitations
-
-[Assumptions, gaps in the data, and what the dataset cannot answer.]
 
 ## Limitations
 
