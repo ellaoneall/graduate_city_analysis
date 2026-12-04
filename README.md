@@ -1,6 +1,6 @@
-# [Project Title]
+# [Graduate City Analysis]
 
-ISA 401 Final Project, Fall 2026, Team [number], Section [A or B]
+ISA 401 Final Project, Fall 2026, Team 12, Section A
 
 <!--
 How to use this template (delete this comment block once your team is set up):
@@ -61,11 +61,6 @@ Our project combines three real-world data sources using two collection methods:
 | Bureau of Labor Statistics (BLS) | [BLS](https://www.bls.gov/) | API | One metropolitan area with median pay data for a given year | `markdowns/01_acquire.Rmd` |
 | Wikipedia – Major Professional Sports Franchises | [Wikipedia](https://en.wikipedia.org/wiki/List_of_American_and_Canadian_cities_by_number_of_major_professional_sports_franchises) | Web scraping | One city or metropolitan area with professional sports team information | `markdowns/01_acquire.Rmd` |
 
-| Source | Link | Method | One row is | Code |
-|---|---|---|---|---|
-| [name] | [url] | [web scraping / API / LLM extraction] | [one listing on one date] | `markdowns/01_acquire.Rmd` |
-| [name] | [url] | [ ] | [ ] | [ ] |
-| [name] | [url] | [ ] | [ ] | [ ] |
 
 ## Pipeline
 
