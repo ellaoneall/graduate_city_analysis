@@ -48,7 +48,18 @@ What makes our project unique is that, rather than analyzing an existing dataset
 ## Data Sources
 
 At least three real-world sources, collected with at least two methods (web scraping, API,
-LLM extraction from text).
+LLM extraction from text). 
+
+
+## Data Sources
+
+Our project combines three real-world data sources using two collection methods: API requests and web scraping.
+
+| Source | Link | Method | One row is | Code |
+| --- | --- | --- | --- | --- |
+| U.S. Census Bureau (2024 ACS 5-Year Estimates) | [Census](https://www.census.gov/programs-surveys/acs) | API | One metropolitan area with demographic, housing, earnings, and employment data | `markdowns/01_acquire.Rmd` |
+| Bureau of Labor Statistics (BLS) | [BLS](https://www.bls.gov/) | API | One metropolitan area with median pay data for a given year | `markdowns/01_acquire.Rmd` |
+| Wikipedia – Major Professional Sports Franchises | [Wikipedia](https://en.wikipedia.org/wiki/List_of_American_and_Canadian_cities_by_number_of_major_professional_sports_franchises) | Web scraping | One city or metropolitan area with professional sports team information | `markdowns/01_acquire.Rmd` |
 
 | Source | Link | Method | One row is | Code |
 |---|---|---|---|---|
