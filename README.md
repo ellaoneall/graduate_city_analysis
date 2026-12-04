@@ -39,9 +39,11 @@ and of their `business_intelligence` README with skills they used in this projec
 
 ## The Question
 
-[The research question or business problem, in one or two sentences.]
+[Which U.S. metropolitan areas offer the best balance of pay, affordability, career opportunities, and quality of life for recent college graduates? Our project evaluates and ranks 109 metropolitan areas to identify the most attractive locations for graduates entering the workforce.]
 
-[Why it matters, and what makes it interesting or new compared with analyzing an existing dataset.]
+[Why it matters:  Deciding where to live after graduation is an important decision that can influence financial independence, career development, and overall quality of life. A higher salary does not necessarily translate into greater financial stability if a significant portion of income is spent on housing and living expenses.
+
+What makes our project unique is that, rather than analyzing an existing dataset, we created our own comprehensive dataset by combining information from the U.S. Census Bureau, the Bureau of Labor Statistics, and Wikipedia using API requests and web scraping. We developed a customized scoring system to evaluate and rank metropolitan areas across four categories: pay, affordability, career opportunities, and lifestyle. This provides recent college graduates with a data-driven resource to make more informed relocation decisions based on their financial, professional, and personal priorities.]
 
 ## Data Sources
 
@@ -58,10 +60,10 @@ LLM extraction from text).
 
 | Step | File | What it does |
 |---|---|---|
-| 1. Acquire | `markdowns/01_acquire.Rmd` | [ ] |
-| 2. Clean and transform | `markdowns/02_clean.Rmd` | [ ] |
-| 3. Merge | `markdowns/03_merge.Rmd` | [ ] |
-| 4. Validate and summarize | `markdowns/04_validate.Rmd` | [ ] |
+| 1. Acquire | `markdowns/01_acquire.Rmd` | Collects Census and BLS data through APIs and scrapes professional sports team data from Wikipedia. Saves raw datasets |
+| 2. Clean and transform | `markdowns/02_clean.Rmd` | Handles missing values, standardizes city names, converts data types, and calculates unemployment rates and average commute times. |
+| 3. Merge | `markdowns/03_merge.Rmd` | Combines the three datasets, calculates affordability, pay, career, lifestyle, and overall scores, and ranks 109 metropolitan areas.  |
+| 4. Validate and summarize | `markdowns/04_validate.Rmd` | Checks for duplicates, missing values, invalid measurements, and unsuccessful joins. Generates summary statistics and visualizations. |
 
 Raw files go in `data/raw/`; the cleaned and merged files go in `data/processed/`.
 
